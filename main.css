@@ -1,0 +1,147 @@
+/* main.css - phần nội dung: courses, lecturers, footer */   /* Ghi chú mô tả file */
+
+/* khung container bọc nội dung */
+.container { 
+    padding: 28px;                                           /* Tạo khoảng cách bên trong toàn bộ nội dung */
+}
+
+
+/* ===== PHẦN TIÊU ĐỀ COURSES ===== */
+.courses-intro h2 { 
+    margin: 6px 0 6px;                                       /* Cách trên/dưới 6px */
+    font-size:18px;                                          /* Cỡ chữ cho tiêu đề */
+    color:#222;                                              /* Màu chữ đậm */
+}
+
+.courses-intro .lead { 
+    color:#666;                                              /* Chữ xám nhẹ */
+    margin-bottom:18px;                                      /* Khoảng cách phía dưới */
+}
+
+
+/* ===== GRID HIỂN THỊ 6 COURSE (3 CỘT) ===== */
+.courses-grid {
+    display: grid;                                           /* Dùng grid layout */
+    grid-template-columns: repeat(3, 1fr);                   /* 3 cột đều nhau */
+    gap: 18px;                                               /* Khoảng cách giữa các card */
+    margin-bottom: 28px;                                     /* Cách dưới */
+}
+
+
+/* ===== CARD KHÓA HỌC ===== */
+.course-card {
+    background: #fff;                                        /* Nền trắng */
+    border: 1px solid #e4e7ea;                               /* Viền xám nhẹ */
+    padding: 0;                                              /* Không margin trong */
+    display:flex;                                            /* Dùng flex để đẩy nút xuống đáy */
+    flex-direction:column;                                   /* Xếp nội dung theo chiều dọc */
+}
+
+.course-card img { 
+    width:100%;                                              /* Hình rộng hết card */
+    height:130px;                                            /* Chiều cao cố định */
+    object-fit:cover;                                        /* Cắt hình cho đẹp */
+    display:block;                                           /* Loại bỏ khoảng trắng dưới img */
+}
+
+.course-card h3 { 
+    margin:12px 12px 6px;                                    /* Khoảng cách xung quanh */
+    font-size:16px;                                          /* Cỡ chữ */
+}
+
+.course-card p { 
+    margin:0 12px 12px;                                      /* Cách trên 0 – dưới 12px */
+    color:#666;                                              /* Màu chữ xám */
+    font-size:13px;                                          /* Cỡ chữ nhỏ */
+    flex:1;                                                  /* Đẩy nút xuống đáy card */
+}
+
+.course-btn { 
+    margin: 12px;                                            /* Cách đều 4 phía */
+    background:#ef4b3c;                                      /* Nút màu đỏ cam */
+    color:white;                                             /* Chữ trắng */
+    text-decoration:none;                                    /* Bỏ gạch chân */
+    padding:8px 10px;                                        /* Khoảng cách trong nút */
+    display:inline-block;                                    /* Giúp padding hoạt động đúng */
+    border-radius:3px;                                       /* Bo góc */
+    font-weight:700;                                         /* Chữ đậm */
+}
+
+
+/* ===== PHẦN LECTURERS ===== */
+.lecturers { 
+    margin: 18px 0 28px;                                     /* Cách trên 18px, dưới 28px */
+}
+
+.lecturers h3 { 
+    margin-bottom:12px;                                      /* Tạo khoảng cách dưới */
+    font-size:16px;                                          /* Cỡ chữ */
+    color:#222;                                              /* Màu đen đậm */
+}
+
+.lect-grid { 
+    display:flex;                                            /* Hiển thị 4 giảng viên theo hàng ngang */
+    gap:18px;                                                /* Khoảng cách giữa các card */
+    justiify-content: space-between;                         /* (TÍNH NĂNG SAI CHÍNH TẢ) đáng lẽ: justify-content */
+}
+
+.lect { 
+    width: calc(25% - 13.5px);                               /* 4 cột đều nhau */
+    text-align:center;                                       /* Căn chữ vào giữa */
+    background:#fff;                                         /* Nền card trắng */
+    border:1px solid #e6eaee;                                /* Viền mỏng */
+    padding:12px;                                            /* Khoảng cách trong */
+    border-radius:4px;                                       /* Bo góc */
+}
+
+.lect img { 
+    width:100%;                                              /* Hình rộng bằng card */
+    height:120px;                                            /* Chiều cao cố định */
+    object-fit:cover;                                        /* Cắt hình cho đẹp */
+    border-radius:3px;                                       /* Bo nhẹ hình */
+}
+
+.lect figcaption { 
+    margin-top:8px;                                          /* Khoảng cách trên */
+    font-size:13px;                                          /* Cỡ chữ */
+    color:#333;                                              /* Màu đậm hơn đoạn mô tả */
+}
+
+
+/* ===== FOOTER ===== */
+.site-footer { 
+    background:#f0f3f6;                                      /* Nền xám nhạt */
+    border-top:1px solid #e1e6ea;                            /* Viền trên mỏng */
+    text-align:center;                                       /* Căn giữa nội dung */
+    padding:12px 0;                                          /* Cách trên/dưới 12px */
+}
+
+.site-footer p { 
+    margin:0;                                                /* Không khoảng cách */
+    color:#777;                                              /* Màu xám */
+    font-size:13px;                                          /* Cỡ chữ nhỏ */
+}
+
+
+/* ===== RESPONSIVE (MÀN HÌNH NHỎ) ===== */
+@media (max-width:900px) {
+    .page-wrap { margin:12px; }                              /* Tạo viền cách ngoài */
+
+    .courses-grid { 
+        grid-template-columns: repeat(2, 1fr);               /* Thu còn 2 cột */
+    }
+
+    .lect { 
+        width: calc(50% - 9px);                              /* 2 giảng viên mỗi hàng */
+    }
+}
+
+@media (max-width:520px) {
+    .courses-grid { grid-template-columns: 1fr; }            /* Thu còn 1 cột */
+
+    .lect { width: 100%; }                                   /* Giảng viên chiếm full */
+    
+    .hero { height: 240px; }                                 /* Giảm chiều cao banner */
+
+    .hero-overlay h1 { font-size:22px; }                     /* Giảm cỡ chữ tiêu đề banner */
+}

@@ -1,0 +1,183 @@
+/* header.css - style cho header / nav / hero */
+* { box-sizing: border-box; }                     /* Tính kích thước gồm cả padding + border */
+body 
+	{ 
+		margin: 0;                                 /* Xóa khoảng trắng mặc định */
+		font-family: "Helvetica Neue", Arial, sans-serif; /* Font chữ cho toàn trang */
+		color: #222;                               /* Màu chữ mặc định */
+		background: #f4f6f8;                       /* Màu nền trang */
+	}
+
+/* container để canh giữa nội dung giống mẫu */
+.page-wrap 
+	{ 
+		width: 100%;                                /* Chiếm toàn chiều ngang */
+		max-width: 100%;                            /* Không vượt quá màn hình */
+		margin: 0;                                  /* Không cách lề */
+		background: linear-gradient(to bottom, #0b3a66, #ffffff);  /* Nền chuyển màu từ trên xuống */
+		background: linear-gradient(to right, #0b3a66, #ffffff);   /* Nền chuyển màu từ trái sang phải */
+	}
+
+/* Topbar (nav) */
+.topbar { background: #0b3a66; }                  /* Nền xanh đậm cho topbar */
+
+.topbar .container 
+	{ 
+		display:flex;                              /* Dùng flexbox để sắp xếp hàng ngang */
+		align-items:center;                        /* Canh giữa theo trục dọc */
+		padding:12px 18px;                         /* Khoảng cách trong container */
+		gap:16px;                                   /* Khoảng cách giữa các phần tử */
+	}
+
+.logo 
+	{ 
+		color: #ffd24a;                             /* Màu chữ logo vàng */
+		font-weight:700;                            /* Chữ đậm */
+		letter-spacing:1px;                         /* Giãn chữ */
+		font-size:20px;                             /* Cỡ chữ logo */
+	}
+
+.main-nav ul 
+	{ 
+		list-style:none;                            /* Bỏ dấu chấm của danh sách */
+		margin:0;                                   /* Xóa margin */
+		padding:0;                                  /* Xóa padding */
+        display:flex;                              /* Các mục menu nằm ngang */
+		gap:18px;                                   /* Khoảng cách giữa các mục */
+	}
+
+.main-nav a 
+	{ 
+		color:#fff;                                 /* Màu chữ menu */
+		text-decoration:none;                       /* Bỏ gạch chân */
+		font-size:14px;                             /* Kích thước chữ */
+		padding:6px 0;                              /* Tạo khoảng cách trên dưới */
+		display:inline-block;                       /* Để padding hoạt động chuẩn */
+	}
+
+.btn-apply 
+	{ 
+		margin-left:auto;                           /* Đẩy nút Apply sang phải */
+		background:#f4c430;                         /* Màu mặc định (bị ghi đè phía dưới) */
+		color:#0b3a66;                              /* Chữ xanh đậm */
+		padding:8px 12px;                           /* Khoảng cách trong nút */
+		text-decoration:none;                       /* Không gạch chân */
+		border-radius:3px;                          /* Bo góc nhẹ */
+		font-weight:700;                            /* Chữ đậm */
+	}
+	
+/* APPLY NOW - màu mặc định (ghi đè đoạn trên) */
+.btn-apply {
+    margin-left:auto;                              /* Đẩy nút sang phải */
+    background:#ff3b3b;      /* đỏ */              /* Màu nền đỏ */
+    color:white;                                   /* Chữ trắng */
+    padding:8px 12px;                              /* Khoảng cách trong nút */
+    text-decoration:none;                          /* Không gạch chân */
+    border-radius:3px;                             /* Bo góc */
+    font-weight:700;                               /* Chữ đậm */
+    transition:0.3s;                               /* Hiệu ứng mượt khi hover */
+}
+
+/* APPLY NOW - khi rê chuột vào */
+.btn-apply:hover {
+    background:#1e90ff;      /* xanh */            /* Đổi nền thành xanh */
+    color:white;                                   /* Giữ chữ trắng */
+}
+
+
+/* RESPONSIVE: nếu nhỏ */
+@media (max-width:860px){                          /* Áp dụng khi màn hình < 860px */
+    .main-nav { display:none; }                    /* Ẩn menu khi màn hình nhỏ */
+    .topbar .container { justify-content:space-between; }  
+                                                     /* Logo và nút cách xa nhau */
+}
+
+/* HERO */
+.hero {
+    height: 340px;                                 /* Chiều cao banner */
+    background-image: url('nen.png');              /* Hình nền banner */
+    background-size: cover;                        /* Phủ kín khung */
+    background-position: center;                   /* Canh hình giữa */
+    position: relative;                            /* Cho phép đặt hero-cards absolute */
+    border-top: 6px solid #10365b;                 /* Viền trên banner */
+}
+
+.hero-overlay {
+    width: 100%;                                   /* Chiếm toàn chiều ngang */
+    height: 100%;                                  /* Chiều cao 100% hero */
+    background: linear-gradient(rgba(8,26,40,0.45), rgba(8,26,40,0.45));
+                                                   /* Lớp phủ tối giúp chữ dễ đọc */
+    color: #fff;                                   /* Màu chữ trắng */
+    display:flex;                                  /* Dùng flexbox căn giữa */
+    flex-direction:column;                         /* Xếp theo cột */
+    align-items:center;                            /* Căn giữa ngang */
+    justify-content:center;                        /* Căn giữa dọc */
+    text-align:center;                             /* Căn chữ giữa */
+    padding: 20px;                                 /* Khoảng cách trong */
+}
+
+.hero-overlay h1 
+	{ 
+		font-size:36px;                              /* Cỡ chữ tiêu đề */
+		margin:0 0 8px;                              /* Cách dưới 8px */
+		font-weight:700;                             /* Chữ đậm */
+	}
+
+.hero-overlay p 
+	{
+		margin: 0 0 14px;                           /* Cách dưới 14px */
+		max-width:600px;                            /* Giới hạn độ rộng */
+		color: #dfeffb;                             /* Màu chữ xanh nhạt */
+	}
+
+/* CTA */
+.hero-cta 
+	{ 
+		background:#1e6fb3;                         /* Nền xanh đậm */
+		color:#fff;                                 /* Chữ trắng */
+		padding:10px 16px;                          /* Khoảng cách trong nút */
+		text-decoration:none;                       /* Không gạch chân */
+		border-radius:4px;                          /* Bo góc */
+		font-weight:700;                            /* Chữ đậm */
+	}
+
+/* small cards inside hero */                      /* Ghi chú: nhóm 3 ô nhỏ trong banner */
+/* 3 ô nằm sát dưới và rộng hơn */
+.hero-cards {
+    display: flex;                                 /* Dùng flexbox để xếp 3 ô nằm ngang */
+    justify-content: space-between;                /* Tạo khoảng cách đều giữa 3 ô */
+    width: 100%;                                   /* Chiếm toàn chiều ngang */
+    padding: 0 20px;                               /* Tạo khoảng cách 2 bên trái/phải */
+    position: absolute;                            /* Cho phép đặt vị trí theo banner */
+    bottom: 0px;                                   /* Cố định sát đáy hero (nhô ra) */
+    left: 0;                                       /* Canh trái sát biên */
+}
+
+.hc {
+    width: 32%;                                    /* Mỗi ô chiếm 32% → 3 ô vừa 100% */
+    background: rgba(11, 58, 102, 0.55);           /* Nền xanh đậm có độ trong mờ */
+    padding: 14px 16px;                            /* Khoảng cách trong ô */
+    border-radius: 4px;                            /* Bo góc đẹp */
+    font-size: 14px;                               /* Cỡ chữ của ô */
+    color: white;                                  /* Màu chữ trắng */
+}
+
+/* Di chuyển ô giữa lên/xuống */
+.hc-mid {
+    position: relative;                            /* Cho phép chỉnh top / left riêng */
+    top: -20px;                                    /* Âm = đẩy lên; dương = đẩy xuống */
+}
+
+
+/* tạo khoảng cách giữa 3 ô banner */
+.hc-left {
+    margin-right: 30px;                            /* Tạo khoảng cách giữa ô 1 và ô giữa */
+}
+
+.hc-mid {
+    margin-right: 60px;                            /* Tạo khoảng cách lớn hơn giữa ô giữa và ô phải */
+}
+
+.hc-right {
+    margin-right: 0;                               /* Ô cuối không cần khoảng cách */
+}
